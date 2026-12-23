@@ -1,0 +1,24 @@
+# One-click deploy on Render (https://render.com).
+# Push this repo to GitHub, then: Render Dashboard → New → Blueprint → pick the repo.
+# Render reads this file, builds the Docker image, and asks for the env vars below.
+services:
+  - type: web
+    name: ranklift
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # you'll paste this in the Render dashboard
+      - key: PAGESPEED_API_KEY
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true  # Render generates a strong random value
+      - key: AGENCY_NAME
+        value: Your Agency
+      - key: PORT
+        value: 3001
+    disk:
+      name: ranklift-data
+      mountPath: /app/backend/data
+      sizeGB: 1
